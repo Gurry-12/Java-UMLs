@@ -1,0 +1,74 @@
+@startuml
+skinparam classAttributeIconSize 0
+skinparam stereotypeCBackgroundColor #ADD1B2
+skinparam shadowing false
+
+enum Sizes {
+  XS
+  S
+  M
+  L
+  XL
+}
+
+enum Material {
+  COTTON
+  POLYESTER
+  WOOL
+}
+
+abstract class Product {
+  - productId : String
+  - productName : String
+  - basePrice : double
+
+  + Product(productId: String, productName: String, basePrice: double)
+  + getProductId(): String
+  + getProductName(): String
+  + getBasePrice(): double
+  + setBasePrice(price: double): void // with validation ≥ 0
+  + {abstract} displayInventory(): void
+}
+
+class Electronics {
+  - warrantyYears : int
+  - brand : String
+
+  + Electronics(productId: String, productName: String, basePrice: double, warrantyYears: int, brand: String)
+  + displayInventory(): void // override – shows warranty & brand
+  + getWarrantyYears(): int
+  + getBrand(): String
+}
+
+class Clothing {
+  - size : Sizes
+  - material : Material
+
+  + Clothing(productId: String, productName: String, basePrice: double, size: Sizes, material: Material)
+  + displayInventory(): void // override – shows size & material
+  + getSize(): Sizes
+  + getMaterial(): Material
+}
+
+class ProductTest {
+  - productArray : Product[]
+  + {static} main(args: String[]): void
+  - addProduct(scanner: Scanner): void
+  - displayInventory(): void
+}
+
+Product <|-- Electronics
+Product <|-- Clothing
+ProductTest ..> Product : uses
+
+note top of Product
+  • Private fields – no direct access
+  • Constructor enforces productId/name non-empty, basePrice ≥ 0
+  • setBasePrice validates new price ≥ 0
+  • Uses super() for chaining in subclasses
+  • Polymorphism via abstract displayInventory()
+end note
+
+
+
+@enduml

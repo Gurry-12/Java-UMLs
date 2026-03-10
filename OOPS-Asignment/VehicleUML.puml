@@ -1,0 +1,67 @@
+@startuml
+skinparam classAttributeIconSize 0
+skinparam stereotypeCBackgroundColor #ADD1B2
+skinparam shadowing false
+
+enum OilType {
+  PETROL
+  DIESEL
+}
+
+enum EngineType {
+  _100CC
+  _150CC
+  _200CC
+}
+
+abstract class Vehicle {
+  - registrationId : String
+  - ownerName : String
+  - baseUsageCharge : double
+
+  + Vehicle(registrationId: String, ownerName: String, baseUsageCharge: double)
+  + getRegistrationId(): String
+  + getOwnerName(): String
+  + getBaseUsageCharge(): double
+  + {abstract} processDetails(): void
+}
+
+class Car {
+  - oilType : OilType
+  - color : String
+
+  + Car(registrationId: String, ownerName: String, baseUsageCharge: double, oilType: OilType, color: String)
+  + processDetails(): void // override – shows oil type & color
+  + getOilType(): OilType
+  + getColor(): String
+}
+
+class Bike {
+  - engineCC : EngineType
+
+  + Bike(registrationId: String, ownerName: String, baseUsageCharge: double, engineCC: EngineType)
+  + processDetails(): void // override – shows engine capacity
+  + getEngineCC(): EngineType
+}
+
+class VehicleTest {
+  - vehicleArray : Vehicle[]
+  + {static} main(args: String[]): void
+  - registerVehicle(scanner: Scanner): void
+  - displayAllVehicles(): void
+}
+
+Vehicle <|-- Car
+Vehicle <|-- Bike
+VehicleTest ..> Vehicle : uses
+
+note top of Vehicle
+  • Private fields – protected from external modification
+  • Constructor validates registrationId/owner non-empty, charge ≥ 0
+  • Uses super() chaining in subclasses
+  • Polymorphism via abstract processDetails()
+end note
+
+
+
+@enduml

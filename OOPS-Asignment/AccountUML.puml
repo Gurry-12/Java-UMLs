@@ -1,0 +1,58 @@
+@startuml
+skinparam classAttributeIconSize 0
+skinparam stereotypeCBackgroundColor #ADD1B2
+skinparam shadowing false
+
+abstract class Account {
+  - accountNumber : String
+  - accountHolderName : String
+  - currentBalance : double
+  
+  + Account(accountNumber: String, accountHolderName: String, initialBalance: double)
+  + deposit(amount: double): void
+  + {abstract} withdraw(amount: double): void
+  + getAccountNumber(): String
+  + getAccountHolderName(): String
+  + getCurrentBalance(): double
+  + displayDetails(): void
+}
+
+class SavingsAccount {
+  - minimumBalance : double
+  
+  + SavingsAccount(accountNumber: String, accountHolderName: String, initialBalance: double, minimumBalance: double)
+  + withdraw(amount: double): void // enforces minimum balance rule
+  + displayDetails(): void // override – shows type & min balance
+}
+
+class CurrentAccount {
+  - overdraftLimit : double
+  
+  + CurrentAccount(accountNumber: String, accountHolderName: String, initialBalance: double, overdraftLimit: double)
+  + withdraw(amount: double): void // allows overdraft up to limit
+  + displayDetails(): void // override – shows type & overdraft limit
+}
+
+class AccountTest {
+  - accounts : Account[]
+  + {static} main(args: String[]): void
+  - addAccount(scanner: Scanner): void
+  - displayAllAccounts(): void
+  - manageAccount(scanner: Scanner): void
+}
+
+Account <|-- SavingsAccount
+Account <|-- CurrentAccount
+AccountTest ..> Account : uses
+
+note top of Account
+  • All fields are private – full encapsulation
+  • Balance never allowed to go invalid (checked in withdraw/deposit)
+  • Constructor validates initialBalance ≥ 0
+  • Uses super() for constructor chaining
+  • Runtime polymorphism via abstract withdraw() and displayDetails()
+end note
+
+
+
+@enduml

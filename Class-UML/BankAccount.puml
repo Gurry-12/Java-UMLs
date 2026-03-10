@@ -1,0 +1,12 @@
+@startuml
+
+
+class BankAccount {
+
+    - double balance 
+    + BankAccount(double balance)
+    + Withdraw(double amount)
+    + Deposit(double amount)
+}
+
+@enduml

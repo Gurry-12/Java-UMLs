@@ -1,0 +1,76 @@
+@startuml
+
+
+enum Department {
+  CARDIOLOGY
+  DERMATOLOGY
+  PEDIATRICS
+  EMERGENCY_ROOM
+  INTENSIVE_CARE_UNIT
+  SURGICAL_WARD
+  OUTPATIENT_SERVICES
+}
+
+enum Specialization {
+  CARDIOLOGY
+  DERMATOLOGY
+  PEDIATRICS
+}
+
+enum ShiftType {
+  MORNING
+  EVENING
+  NIGHT
+}
+
+abstract class Staff {
+  - staffId : String
+  - staffName : String
+  - department : Department
+
+  + Staff(staffId: String, staffName: String, department: Department)
+  + getStaffId(): String
+  + getStaffName(): String
+  + getDepartment(): Department
+  + {abstract} printRecord(): void
+}
+
+class Doctor {
+  - specialization : Specialization
+  - practiceYears : int
+
+  + Doctor(staffId: String, staffName: String, department: Department, specialization: Specialization, practiceYears: int)
+  + printRecord(): void // override – shows specialization & years
+  + getSpecialization(): Specialization
+  + getPracticeYears(): int
+}
+
+class Nurse {
+  - shiftType : ShiftType
+
+  + Nurse(staffId: String, staffName: String, department: Department, shiftType: ShiftType)
+  + printRecord(): void // override – shows shift type
+  + getShiftType(): ShiftType
+}
+
+class StaffTest {
+  - staffArray : Staff[]
+  + {static} main(args: String[]): void
+  - addStaff(scanner: Scanner): void
+  - displayAllRecords(): void
+}
+
+Staff <|-- Doctor
+Staff <|-- Nurse
+StaffTest ..> Staff : uses
+
+note top of Staff
+  • Private fields – full encapsulation
+  • Constructor validates non-null ID/name & valid enum department
+  • Uses super() chaining in subclasses
+  • Runtime polymorphism via abstract printRecord()
+  • Enums prevent invalid department/specialization/shift values
+end note
+
+
+@enduml
